@@ -1,64 +1,166 @@
-Example plain HTML site using GitLab Pages.
+# Opi Maantietoa Hauskasti 🌍
 
-Learn more about GitLab Pages at https://pages.gitlab.io and the official
-documentation https://docs.gitlab.com/ce/user/project/pages/.
+Peruskoululaisille suunnattu interaktiivinen web-sovellus, joka opettaa maantietoa pelillistämisen avulla. Projekti on toteutettu osana ohjelmoinnin kurssityötä 4–5 hengen tiimissä.
 
----
+  
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+Sovellus hyödyntää avoimia rajapintoja (REST API) ja tarjoaa erilaisia oppimistasoja, joissa kerätään pisteitä. Pisteet tallentuvat selaimen paikalliseen muistiin (Local Storage) ja ne kootaan lopuksi yhteiselle tulossivulle.
 
-- [GitLab CI](#gitlab-ci)
-- [GitLab User or Group Pages](#gitlab-user-or-group-pages)
-- [Did you fork this project?](#did-you-fork-this-project)
-- [Troubleshooting](#troubleshooting)
+  
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+## 🛠 Teknologiat
 
-## GitLab CI
+- **HTML5 & CSS3:** Sivuston perusrakenne ja tyylittely.
+    
+      
+    
+- **Vanilla JavaScript (ES6):** Dynaamiset ominaisuudet ja pelilogiikka (ei käytetty Reactia, jQueryä tai muita ohjelmointikehyksiä).
+    
+      
+    
+- **Bootstrap:** Responsiivinen asettelu ja käyttöliittymäkomponentit.
+    
+      
+    
+- **REST API:** [REST Countries API](https://restcountries.com/) (maiden, lippujen ja väkilukujen dynaaminen haku).
+    
+      
+    
+- **Fontit ja Ikonit:** Google Fonts ja Font Awesome.
+    
+      
+    
 
-This project's static Pages are built by [GitLab CI][ci], following the steps
-defined in [`.gitlab-ci.yml`](.gitlab-ci.yml):
+## 📂 Sivuston rakenne ja työnjako
+
+Projekti on jaettu yhteisiin sivuihin sekä jokaisen tiimiläisen omaan interaktiiviseen pelitasoon.
+
+  
+
+### Yhteiset sivut
+
+- **`index.html` (Etusivu):** Sivuston esittely ja teeman mukainen visuaalinen ilme. Sisältää päänavigaation.
+    
+      
+    
+- **`kooste.html` (Tulostaulu):** Lukee JavaScriptillä kaikkien pelitasojen pisteet `localStorage`-muistista ja esittää käyttäjän kokonaispisteet.
+    
+      
+    
+- **`info.html` (Tietoa meistä):** Esittelee tekijät, vastuualueet sekä käytettyjen kuvien ja avoimen datan lähteet ja lisenssit.
+    
+      
+    
+
+### Pelitasot (Opiskelijoiden omat vastuualueet)
+
+1. **Taso 1: Lippuvisa (API & Monivalinta) – _[Tekijän nimi]_**
+    
+      
+    - Peli hakee REST API:sta oikean lipun ja kolme väärää vaihtoehtoa. Käyttäjä valitsee oikean maan painikkeista.
+        
+          
+        
+2. **Taso 2: Karttataituri (SVG-interaktio) – _[Tekijän nimi]_**
+    
+      
+    - Käyttäjän tulee etsiä ja klikata pyydetty maa interaktiivisesta SVG-kartasta.
+        
+          
+        
+3. **Taso 3: Kaupunkigalleria (Kuvan tunnistus & Tekstisyöttö) – _[Tekijän nimi]_**
+    
+      
+    - Ruudulla näytetään kuva tunnetusta kaupungista. Käyttäjä kirjoittaa kaupungin nimen tekstikenttään, ja JS tarkistaa vastauksen oikeellisuuden (huomioiden isot/pienet kirjaimet).
+        
+          
+        
+4. **Taso 4: Suurempi vai pienempi? (Datan vertailu) – _[Tekijän nimi]_**
+    
+      
+    - API:sta haetaan kahden maan tiedot. Pelaaja arvaa, kummassa on suurempi väkiluku tai pinta-ala.
+        
+          
+        
+5. **Taso 5: Pääkaupunkien raahaus (Drag & Drop) – _[Tekijän nimi]_**
+    
+      
+    - HTML5 Drag & Drop -ominaisuutta hyödyntävä yhdistelytehtävä, jossa raahataan pääkaupungit oikeiden maiden kohdalle.
+        
+          
+        
+
+## 📁 Tiedostorakenne
+
+Koodiristiriitojen (merge conflict) välttämiseksi jokainen pelitaso on eriytetty omiin tiedostoihinsa.
+
+  
+
+Plaintext
 
 ```
-image: busybox
-
-pages:
-  stage: deploy
-  script:
-  - echo 'Nothing to do...'
-  artifacts:
-    paths:
-    - public
-    expire_in: 1 day
-  rules:
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+/
+├── index.html
+├── kooste.html
+├── info.html
+├── taso1.html
+├── taso2.html
+├── taso3.html
+├── taso4.html
+├── taso5.html
+├── css/
+│   ├── style.css       (Yhteinen tyylitiedosto)
+│   ├── taso1.css       (Tason 1 omat tyylit)
+│   └── ...
+├── js/
+│   ├── main.js         (Yhteiset toiminnot, esim. navigaatio)
+│   ├── kooste.js       (Pisteiden luku localStoragesta)
+│   ├── taso1.js        (Tason 1 pelilogiikka ja pisteiden tallennus)
+│   └── ...
+└── assets/             (Kuvat, SVG:t ja ikonit)
 ```
 
-The above example expects to put all your HTML files in the `public/` directory.
+## 🚀 Asennus ja käyttö
 
-## GitLab User or Group Pages
+Koska projekti käyttää pelkkää Vanilla JavaScriptiä, sen ajaminen ei vaadi Node.js:ää tai erillisiä rakennustyökaluja.
 
-To use this project as your user/group website, you will need one additional
-step: just rename your project to `namespace.gitlab.io`, where `namespace` is
-your `username` or `groupname`. This can be done by navigating to your
-project's **Settings**.
+  
 
-Read more about [user/group Pages][userpages] and [project Pages][projpages].
+1. Kloonaa repositorio:
+    
+      
+    
+    Bash
+    
+    ```
+    git clone https://github.com/[KÄYTTÄJÄ]/opi-maantietoa.git
+    ```
+    
+2. Avaa projekti koodieditorissa (esim. VS Code).
+    
+      
+    
+3. Käynnistä paikallinen palvelin (esim. VS Coden _Live Server_ -laajennus), jotta REST API -haut ja CORS-käytännöt toimivat oikein.
+    
+      
+    
+4. Avaa `index.html` selaimessa.
+    
+      
+    
 
-## Did you fork this project?
+## 📜 Koodikäytänteet ja säännöt
 
-If you forked this project for your own use, please go to your project's
-**Settings** and remove the forking relationship, which won't be necessary
-unless you want to contribute back to the upstream project.
-
-## Troubleshooting
-
-1. CSS is missing! That means that you have wrongly set up the CSS URL in your
-   HTML files. Have a look at the [index.html] for an example.
-
-[ci]: https://about.gitlab.com/gitlab-ci/
-[index.html]: https://gitlab.com/pages/plain-html/blob/master/public/index.html
-[userpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#user-or-group-pages
-[projpages]: https://docs.gitlab.com/ce/user/project/pages/introduction.html#project-pages
+- Koodauksessa noudatetaan [JavaScript.info Coding Style](https://javascript.info/coding-style) -ohjeistusta.
+    
+      
+    
+- Kommentointi: Kokonaisuudet ja funktiot kommentoidaan selkeästi (esim. mitä API-haku tekee ja miten pisteet tallennetaan).
+    
+      
+    
+- AI:ta on käytetty oppimisen tukena ja koodin rakenteen suunnittelussa, pelilogiikka tehty Clauden avustuksella, tekijä on käynyt koodin läpi ja kommentoinut sen. Claudea käytetty myös opettajana koodin kirjoittamisen apuna. 
+    
+      
+    
+- Jokaisen kuvan alkuperä, tekijä ja lisenssi on dokumentoitu versionhallinnan `lisenssit.md` -tiedostoon (tai suoraan `info.html` -sivulle).

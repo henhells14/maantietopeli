@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tunnista kaupunki | Opi maantietoa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Rubik:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tunnistakaupunki.css">
+</head>
+<body>
+
+    <!-- Yläosa: otsikko ja karttatausta -->
+    <header class="site-header">
+        <h1>Tunnista kaupunki</h1>
+    </header>
+
+    <!-- Päänavigaatio -->
+    <nav class="main-nav" aria-label="Päävalikko">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+            <span class="nav-toggle-label">Valikko</span>
+        </button>
+        <ul id="nav-menu">
+            <li><a href="index.html">Etusivu</a></li>
+            <li><a href="mikamaa.html">Mikä maa?</a></li>
+            <li><a href="tunnistakaupunki.html" class="active" aria-current="page">Tunnista kaupunki</a></li>
+            <li><a href="lippupeli.html">Lippupeli</a></li>
+            <li><a href="yhdistapaakaupunki.html">Yhdistä pääkaupunki</a></li>
+            <li><a href="tietovisa.html">Tietovisa</a></li>
+            <li><a href="kooste.html">Koostesivu</a></li>
+            <li><a href="info.html">Infosivu</a></li>
+        </ul>
+    </nav>
+
+    <main class="game">
+        <!-- Latausviesti -->
+        <p id="loading" class="game-message">Ladataan kuvia...</p>
+
+        <!-- Virheviesti, jos kuvien haku epäonnistuu -->
+        <div id="error" class="game-message game-error" role="alert" hidden>
+            <p>Kuvien lataus epäonnistui. Tarkista nettiyhteys ja yritä uudelleen.</p>
+            <button id="retry-btn" class="btn" type="button">Yritä uudelleen</button>
+        </div>
+
+        <!-- Peli -->
+        <section id="game" class="game-board" hidden>
+            <p id="status" class="game-status" aria-live="polite"></p>
+
+            <figure class="game-figure">
+                <img id="game-image" src="" alt="Kuva tuntemattomasta kaupungista">
+                <figcaption class="game-credit">
+                    Kuva: <a id="image-credit" href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>
+                </figcaption>
+            </figure>
+
+            <h2 class="game-question">Missä pääkaupungissa kuva on otettu?</h2>
+
+            <div id="options" class="options"></div>
+
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+            <button id="next-btn" class="btn" type="button" hidden>Seuraava</button>
+        </section>
+
+        <!-- Tulos -->
+        <section id="result" class="game-board game-result" hidden>
+            <h2>Peli ohi!</h2>
+            <p id="result-text" class="result-score"></p>
+            <p id="best-text"></p>
+            <button id="restart-btn" class="btn" type="button">Uusi peli</button>
+        </section>
+    </main>
+
+    <!-- Alaosa: lippuviiri -->
+    <footer class="site-footer">
+        <div class="bunting" aria-hidden="true">
+            <span class="flag flag-1"></span>
+            <span class="flag flag-2"></span>
+            <span class="flag flag-3"></span>
+            <span class="flag flag-4"></span>
+            <span class="flag flag-5"></span>
+        </div>
+        <p class="footer-legal"><a href="tietosuoja.html">Tietosuoja</a></p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <!-- Lataa lippuviirin liput (sama skripti kuin etusivulla) -->
+    <script src="js/index.js"></script>
+    <script src="js/tunnistakaupunki.js"></script>
+</body>
+</html>

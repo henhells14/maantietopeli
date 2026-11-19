@@ -1,24 +1,424 @@
+/* ==========================================================
+   Opi maantietoa hauskalla tavalla - yhteinen tyylitiedosto
+   Mobile-first: perustyylit mobiilille, min-width-media queryt
+   laajentavat tabletille (600px) ja työpöydälle (900px).
+   ========================================================== */
+
+:root {
+    --blue-dark: #1f4e87;
+    --blue-darker: #1a3a5c;
+    --blue-light: #a9c8e6;
+    --white: #ffffff;
+    --font-body: "Nunito", system-ui, sans-serif;
+    --font-heading: "Rubik", "Nunito", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
-  font-family: sans-serif;
-  margin: auto;
-  max-width: 1280px;
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--blue-darker);
+    background-color: var(--blue-light);
+    line-height: 1.5;
 }
 
-.navbar {
-  background-color: #313236;
-  border-radius: 2px;
-  max-width: 800px;
+img {
+    max-width: 100%;
 }
 
-.navbar a {
-  color: #aaa;
-  display: inline-block;
-  font-size: 15px;
-  padding: 10px;
-  text-decoration: none;
+/* ---------- Header ---------- */
+.site-header {
+    position: relative;
+    overflow: hidden; /* piilottaa blurrauksen reunat */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+    padding: 1rem;
+    background-color: var(--white);
+    text-align: center;
 }
 
-.navbar a:hover {
-  color: #ffffff;
+/* Karttakuva taustalla, vain kuva blurrataan (ei otsikkotekstiä) */
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: -10px; /* ylitys, ettei blur jätä vaaleita reunoja */
+    background-image: url("../assets/openclipart-vectors-world-160811.svg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(2px);
+    opacity: 0.8;
+    z-index: 0;
 }
 
+.site-header h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 6vw, 3.2rem);
+    color: var(--blue-darker);
+    /* Valkoinen ääriviiva ja hehku erottavat tekstin kartan viivoista */
+    text-shadow:
+        0 0 4px var(--white),
+        0 0 10px var(--white),
+        0 0 18px var(--white),
+        2px 2px 0 var(--white),
+        -2px -2px 0 var(--white),
+        2px -2px 0 var(--white),
+        -2px 2px 0 var(--white);
+}
+
+/* ---------- Navigaatio ---------- */
+.main-nav {
+    background-color: var(--blue-dark);
+}
+
+/* Hampurilaispainike */
+.nav-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 56px;
+    padding: 0.5rem 1rem;
+    border: 0;
+    background-color: var(--blue-dark);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.nav-toggle:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: -3px;
+}
+
+/* Kolme viivaa yhdellä elementillä: keskiviiva + ::before ja ::after */
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+    display: block;
+    width: 28px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--white);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-toggle-bars {
+    position: relative;
+}
+
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.nav-toggle-bars::before { top: -9px; }
+.nav-toggle-bars::after  { top: 9px; }
+
+/* Auki-tilassa viivat muuttuvat ristiksi */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars {
+    background-color: transparent;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Valikko on mobiilissa piilossa, kunnes painiketta painetaan */
+.main-nav ul {
+    display: none;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.main-nav.open ul {
+    display: grid;
+}
+
+.main-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px; /* riittävän iso napautettavaksi */
+    padding: 0.5rem;
+    color: var(--white);
+    font-size: 1.1rem;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--blue-dark);
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible,
+.main-nav a.active {
+    background-color: var(--blue-darker);
+}
+
+/* ---------- Esittely ---------- */
+.intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+}
+
+.intro p {
+    margin: 0;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.intro-image {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background-color: var(--white);
+    /* Lisää kuva: */
+    background-image: url("../assets/Man_suicase.png"); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* ---------- Tekstisivut (info, tietosuoja) ---------- */
+.page-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.page-card {
+    margin-bottom: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 24px;
+    background-color: var(--white);
+    overflow-wrap: anywhere;
+}
+
+.page-card h2,
+.page-card h3 {
+    font-family: var(--font-heading);
+    color: var(--blue-dark);
+}
+
+.page-card h2 {
+    margin-top: 0;
+}
+
+.page-card a {
+    color: var(--blue-dark);
+}
+
+/* ---------- Pelikortit ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 1rem;
+    border-radius: 24px;
+    background-color: var(--white);
+    background-size: cover;
+    background-position: center;
+    color: var(--blue-darker);
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+    transform: scale(1.03);
+}
+
+/* Korttien taustakuvat lisätään tähän:*/
+.card-map  { background-image: url("../assets/clker-free-vector-images-map-29903.svg"); }
+.card-city { background-image: url("../assets/godsfavoritearts-ai-generated-8861653.svg"); }
+.card-flag { background-image: url("../assets/gdj-international-1751293.svg"); }
+
+
+/* ---------- Footer ---------- */
+.site-footer {
+    margin-top: 1rem;
+    background-color: var(--blue-dark);
+}
+
+.bunting {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    height: 90px;
+    padding: 0.75rem 0.5rem;
+}
+
+/* Tietosuojalinkki lippujen alla */
+.footer-legal {
+    margin: 0;
+    padding: 0 1rem 1rem;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.footer-legal a {
+    color: var(--white);
+    opacity: 0.85;
+}
+
+.footer-legal a:hover,
+.footer-legal a:focus-visible {
+    opacity: 1;
+}
+
+.flag {
+    width: 44px;
+    height: 30px;
+    border-radius: 2px;
+    background-color: var(--white);
+    /* Liput haetaan API:sta ja asetetaan taustakuvaksi (js/index.js) */
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Paikkamerkkivärit, korvataan oikeilla lipuilla myöhemmin */
+.flag-1 { background-color: #4a7ec2; margin-top: 0; }
+.flag-2 { background-color: #d9a400; margin-top: 12px; }
+.flag-3 { background-color: #ffffff; margin-top: 18px; }
+.flag-4 { background-color: #3c9a5a; margin-top: 12px; }
+.flag-5 { background-color: #c44a3a; margin-top: 0; }
+
+/* ==========================================================
+   Tabletti (600px ->)
+   ========================================================== */
+@media (min-width: 600px) {
+    .site-header {
+        min-height: 180px;
+    }
+
+    .intro {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 2rem;
+    }
+
+    .intro p {
+        flex: 1;
+    }
+
+    .intro-image {
+        flex-shrink: 0;
+        width: 180px;
+        height: 180px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 1.5rem 2rem;
+    }
+
+    .flag {
+        width: 60px;
+        height: 40px;
+    }
+
+    .bunting {
+        height: 110px;
+    }
+}
+
+/* ==========================================================
+   Työpöytä (900px ->)
+   ========================================================== */
+@media (min-width: 900px) {
+    .site-header {
+        min-height: 240px;
+    }
+
+    /* Työpöydällä hampurilaispainike piiloon ja nav yhdelle riville */
+    .nav-toggle {
+        display: none;
+    }
+
+    .main-nav ul,
+    .main-nav.open ul {
+        display: flex;
+        gap: 0;
+    }
+
+    .main-nav li {
+        flex: 1;
+        border-left: 2px solid var(--blue-light);
+    }
+
+    .main-nav li:first-child {
+        border-left: 0;
+    }
+
+    .main-nav a {
+        height: 100%;
+        min-height: 100px;
+        font-size: 1.5rem;
+    }
+
+    .intro {
+        padding: 2.5rem 4rem;
+    }
+
+    .intro p {
+        font-size: 1.4rem;
+    }
+
+    .intro-image {
+        width: 240px;
+        height: 240px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        padding: 2rem 2rem 0;
+    }
+
+    .card {
+        min-height: 260px;
+    }
+
+    .bunting {
+        height: 140px;
+    }
+
+    .flag {
+        width: 80px;
+        height: 54px;
+    }
+}

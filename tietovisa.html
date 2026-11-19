@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tietovisa | Opi maantietoa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Rubik:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tietovisa.css">
+</head>
+<body>
+
+    <!-- Yläosa: otsikko ja karttatausta -->
+    <header class="site-header">
+        <h1>Tietovisa</h1>
+    </header>
+
+    <!-- Päänavigaatio -->
+    <nav class="main-nav" aria-label="Päävalikko">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+            <span class="nav-toggle-label">Valikko</span>
+        </button>
+        <ul id="nav-menu">
+            <li><a href="index.html">Etusivu</a></li>
+            <li><a href="mikamaa.html">Mikä maa?</a></li>
+            <li><a href="tunnistakaupunki.html">Tunnista kaupunki</a></li>
+            <li><a href="lippupeli.html">Lippupeli</a></li>
+            <li><a href="yhdistapaakaupunki.html">Yhdistä pääkaupunki</a></li>
+            <li><a href="tietovisa.html" class="active" aria-current="page">Tietovisa</a></li>
+            <li><a href="kooste.html">Koostesivu</a></li>
+            <li><a href="info.html">Infosivu</a></li>
+        </ul>
+    </nav>
+
+    <main class="page-content">
+        <section class="page-card">
+            <h2>Tietovisa</h2>
+            <p>Tämä sivu on työn alla. Täällä arvataan, kummassa kahdesta maasta on enemmän asukkaita tai suurempi pinta-ala.</p>
+        </section>
+    </main>
+
+    <!-- Alaosa: lippuviiri -->
+    <footer class="site-footer">
+        <div class="bunting" aria-hidden="true">
+            <span class="flag flag-1"></span>
+            <span class="flag flag-2"></span>
+            <span class="flag flag-3"></span>
+            <span class="flag flag-4"></span>
+            <span class="flag flag-5"></span>
+        </div>
+        <p class="footer-legal"><a href="tietosuoja.html">Tietosuoja</a></p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <!-- Lataa lippuviirin liput (sama skripti kuin etusivulla) -->
+    <script src="js/index.js"></script>
+    <script src="js/tietovisa.js"></script>
+</body>
+</html>

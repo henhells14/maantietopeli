@@ -1,23 +1,76 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="generator" content="GitLab Pages">
-    <title>Plain HTML site using GitLab Pages</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <div class="navbar">
-      <a href="https://pages.gitlab.io/plain-html/">Plain HTML Example</a>
-      <a href="https://gitlab.com/pages/plain-html/">Repository</a>
-      <a href="https://gitlab.com/pages/">Other Examples</a>
-    </div>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opi maantietoa hauskalla tavalla!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Rubik:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-    <h1>Hello World!</h1>
+    <!-- Yläosa: otsikko ja karttatausta -->
+    <header class="site-header">
+        <h1>Opi maantietoa hauskalla tavalla!</h1>
+    </header>
 
-    <p>
-      This is a simple plain-HTML website on GitLab Pages, without any fancy static site generator.
-    </p>
-  </body>
+    <!-- Päänavigaatio -->
+    <nav class="main-nav" aria-label="Päävalikko">
+        <!-- Hampurilaispainike (näkyy vain alle 900px leveillä näytöillä) -->
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+            <span class="nav-toggle-label">Valikko</span>
+        </button>
+        <ul id="nav-menu">
+            <li><a href="index.html" class="active">Etusivu</a></li>
+            <li><a href="mikamaa.html">Mikä maa?</a></li>
+            <li><a href="tunnistakaupunki.html">Tunnista kaupunki</a></li>
+            <li><a href="lippupeli.html">Lippupeli</a></li>
+            <li><a href="yhdistapaakaupunki.html">Yhdistä pääkaupunki</a></li>
+            <li><a href="tietovisa.html">Tietovisa</a></li>
+            <li><a href="kooste.html">Koostesivu</a></li>
+            <li><a href="info.html">Infosivu</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Esittely -->
+        <section class="intro">
+            <p>Tähän jotakin mahtavaa sivun esittelytekstiä. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="intro-image" role="img" aria-label="Maapalloa pohtiva hahmo">
+                <!-- Korvaa oikealla kuvalla: <img src="assets/hahmo.png" alt="..."> -->
+            </div>
+        </section>
+
+        <!-- Pelikortit -->
+        <section class="cards" aria-label="Pelit">
+            <a href="mikamaa.html" class="card card-map">
+                <span>Mikä maa?</span>
+            </a>
+            <a href="tunnistakaupunki.html" class="card card-city">
+                <span>Tunnista kaupunki</span>
+            </a>
+            <a href="lippupeli.html" class="card card-flag">
+                <span>Lippupeli</span>
+            </a>
+        </section>
+    </main>
+
+    <!-- Alaosa: lippuviiri -->
+    <footer class="site-footer">
+        <div class="bunting" aria-hidden="true">
+            <span class="flag flag-1"></span>
+            <span class="flag flag-2"></span>
+            <span class="flag flag-3"></span>
+            <span class="flag flag-4"></span>
+            <span class="flag flag-5"></span>
+        </div>
+        <p class="footer-legal"><a href="tietosuoja.html">Tietosuoja</a></p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/index.js"></script>
+</body>
 </html>
-

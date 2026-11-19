@@ -1,0 +1,152 @@
+/* ==========================================================
+   Taso 3: Tunnista kaupunki
+   Käyttää style.css:n värimuuttujia (--blue-dark jne.)
+   Mobile-first: 1 sarake, 2 saraketta 600px:stä ylöspäin.
+   ========================================================== */
+
+:root {
+    --correct: #2e8b57;
+    --wrong: #c0392b;
+}
+
+/* hidden-attribuutti piilottaa elementin aina, vaikka sillä olisi display-sääntö */
+[hidden] {
+    display: none !important;
+}
+
+.game {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.game-message {
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.game-board {
+    padding: 1rem;
+    border-radius: 24px;
+    background-color: var(--white);
+}
+
+.game-status {
+    margin: 0 0 0.75rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Kuva */
+.game-figure {
+    margin: 0;
+}
+
+.game-figure img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 16px;
+    background-color: var(--blue-light);
+}
+
+.game-credit {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+.game-question {
+    margin: 1rem 0 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+/* Vastausvaihtoehdot */
+.options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.option-btn,
+.btn {
+    min-height: 52px;
+    padding: 0.5rem 1rem;
+    border: 3px solid var(--blue-dark);
+    border-radius: 14px;
+    background-color: var(--white);
+    color: var(--blue-darker);
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.option-btn:hover:not(:disabled),
+.option-btn:focus-visible {
+    background-color: var(--blue-light);
+}
+
+.btn {
+    display: block;
+    margin: 1rem auto 0;
+    background-color: var(--blue-dark);
+    color: var(--white);
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background-color: var(--blue-darker);
+}
+
+/* Vastauksen jälkeen: painikkeet lukittu, oikea ja väärä väritetty */
+.option-btn:disabled {
+    cursor: default;
+}
+
+.option-btn.correct {
+    border-color: var(--correct);
+    background-color: var(--correct);
+    color: var(--white);
+}
+
+.option-btn.wrong {
+    border-color: var(--wrong);
+    background-color: var(--wrong);
+    color: var(--white);
+}
+
+.feedback {
+    min-height: 1.5em;
+    margin: 1rem 0 0;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Tulosnäkymä */
+.game-result {
+    text-align: center;
+}
+
+.result-score {
+    margin: 0.5rem 0;
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+}
+
+@media (min-width: 600px) {
+    .options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .game-figure img {
+        height: 340px;
+    }
+
+    .game-board {
+        padding: 1.5rem;
+    }
+}

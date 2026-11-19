@@ -22,7 +22,10 @@ Sovellus hyödyntää avoimia rajapintoja (REST API) ja tarjoaa erilaisia oppimi
     
       
     
-- **REST API:** [REST Countries API](https://restcountries.com/) (maiden, lippujen ja väkilukujen dynaaminen haku).
+- **Avoimet rajapinnat:**
+    - [Flag CDN](https://flagcdn.com/) (liput ja maalista, ilmainen, ei vaadi API-avainta).
+    - [Wikipedia API](https://www.mediawiki.org/wiki/API:Main_page) (kaupunkien kuvat tasolla 3, ilmainen, ei vaadi API-avainta).
+    - Huom: [REST Countries API](https://restcountries.com/) v3.1 on poistettu käytöstä, ja uusi v5 vaatii API-avaimen. Sitä ei siksi käytetä. Jos taso tarvitsee väkilukuja tai pinta-aloja (esim. taso 4), tiimin on sovittava datan lähde erikseen.
     
       
     
@@ -68,10 +71,10 @@ Projekti on jaettu yhteisiin sivuihin sekä jokaisen tiimiläisen omaan interakt
         
           
         
-3. **Taso 3: Kaupunkigalleria (Kuvan tunnistus & Tekstisyöttö) – _[Tekijän nimi]_**
+3. **Taso 3: Tunnista kaupunki (Kuvan tunnistus & Monivalinta) – _[Tekijän nimi]_**
     
       
-    - Ruudulla näytetään kuva tunnetusta kaupungista. Käyttäjä kirjoittaa kaupungin nimen tekstikenttään, ja JS tarkistaa vastauksen oikeellisuuden (huomioiden isot/pienet kirjaimet).
+    - Ruudulla näytetään kuva pääkaupungin tunnetusta maamerkistä, joka haetaan Wikipedian API:sta. Käyttäjä valitsee neljästä vaihtoehdosta oikean kaupungin. Yhdessä pelissä on 5 kuvaa, ja jokaisesta oikeasta vastauksesta saa yhden pisteen. Paras tulos tallentuu `localStorage`en avaimella `tunnistakaupunki`. "Uusi peli" arpoo uudet kaupungit.
         
           
         
@@ -103,19 +106,19 @@ Plaintext
 ├── index.html
 ├── kooste.html
 ├── info.html
-├── taso1.html
-├── taso2.html
-├── taso3.html
-├── taso4.html
-├── taso5.html
+├── lippupeli.html
+├── mikamaa.html
+├── tunnistakaupunki.html
+├── tietovisa.html
+├── yhdistapaakaupunki.html
 ├── css/
 │   ├── style.css       (Yhteinen tyylitiedosto)
-│   ├── taso1.css       (Tason 1 omat tyylit)
+│   ├── lippupeli.css     (Lippupelin omat tyylit)
 │   └── ...
 ├── js/
 │   ├── main.js         (Yhteiset toiminnot, esim. navigaatio)
 │   ├── kooste.js       (Pisteiden luku localStoragesta)
-│   ├── taso1.js        (Tason 1 pelilogiikka ja pisteiden tallennus)
+│   ├── lippupeli.js      (Lippupelin pelilogiikka ja pisteiden tallennus)
 │   └── ...
 └── assets/             (Kuvat, SVG:t ja ikonit)
 ```

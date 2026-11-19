@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tietoa meistä | Opi maantietoa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Rubik:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>Tietoa meistä</h1>
+    </header>
+
+    <nav class="main-nav" aria-label="Päävalikko">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+            <span class="nav-toggle-label">Valikko</span>
+        </button>
+        <ul id="nav-menu">
+            <li><a href="index.html">Etusivu</a></li>
+            <li><a href="mikamaa.html">Mikä maa?</a></li>
+            <li><a href="tunnistakaupunki.html">Tunnista kaupunki</a></li>
+            <li><a href="lippupeli.html">Lippupeli</a></li>
+            <li><a href="yhdistapaakaupunki.html">Yhdistä pääkaupunki</a></li>
+            <li><a href="tietovisa.html">Tietovisa</a></li>
+            <li><a href="kooste.html">Koostesivu</a></li>
+            <li><a href="info.html" class="active" aria-current="page">Infosivu</a></li>
+        </ul>
+    </nav>
+
+    <main class="page-content">
+        <section class="page-card">
+            <h2>Tekijät</h2>
+            <p>Sivusto on tehty ohjelmoinnin kurssityönä tiimissä. Tekijät ja vastuualueet lisätään tähän.</p>
+        </section>
+
+        <section class="page-card">
+            <h2>Käytetty data ja kuvat</h2>
+
+            <h3>Wikipedia ja Wikimedia Commons (tason 3 kaupunkikuvat)</h3>
+            <p>
+                Tason "Tunnista kaupunki" kuvat haetaan
+                <a href="https://www.mediawiki.org/wiki/API:Main_page" target="_blank" rel="noopener">Wikipedian API:sta</a>
+                kunkin maamerkin Wikipedia-artikkelin pääkuvaksi. Kuvat tulevat
+                <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commonsista</a>,
+                ja jokaisella kuvalla on oma tekijänsä ja lisenssinsä. Lisenssit ovat yleensä
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fi" target="_blank" rel="noopener">CC BY-SA</a>,
+                CC BY tai public domain, mutta ne vaihtelevat kuvittain.
+            </p>
+            <p>
+                Pelissä jokaisen kuvan alla on linkki kuvan Wikipedia-artikkeliin. Artikkelin kuvasivulta näkee
+                kuvan tekijän ja tarkan lisenssin. Käytetyt artikkelit:
+            </p>
+            <ul>
+                <li><a href="https://en.wikipedia.org/wiki/Eiffel_Tower" target="_blank" rel="noopener">Eiffel Tower</a> (Pariisi)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Big_Ben" target="_blank" rel="noopener">Big Ben</a> (Lontoo)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Colosseum" target="_blank" rel="noopener">Colosseum</a> (Rooma)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Brandenburg_Gate" target="_blank" rel="noopener">Brandenburg Gate</a> (Berliini)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Royal_Palace_of_Madrid" target="_blank" rel="noopener">Royal Palace of Madrid</a> (Madrid)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Parthenon" target="_blank" rel="noopener">Parthenon</a> (Ateena)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Saint_Basil%27s_Cathedral" target="_blank" rel="noopener">Saint Basil's Cathedral</a> (Moskova)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Sch%C3%B6nbrunn_Palace" target="_blank" rel="noopener">Schönbrunn Palace</a> (Wien)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Charles_Bridge" target="_blank" rel="noopener">Charles Bridge</a> (Praha)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Canals_of_Amsterdam" target="_blank" rel="noopener">Canals of Amsterdam</a> (Amsterdam)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Stockholm_Palace" target="_blank" rel="noopener">Stockholm Palace</a> (Tukholma)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Helsinki_Cathedral" target="_blank" rel="noopener">Helsinki Cathedral</a> (Helsinki)</li>
+                <li><a href="https://en.wikipedia.org/wiki/The_Little_Mermaid_(statue)" target="_blank" rel="noopener">The Little Mermaid (statue)</a> (Kööpenhamina)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Bel%C3%A9m_Tower" target="_blank" rel="noopener">Belém Tower</a> (Lissabon)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Hungarian_Parliament_Building" target="_blank" rel="noopener">Hungarian Parliament Building</a> (Budapest)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza" target="_blank" rel="noopener">Great Pyramid of Giza</a> (Kairo)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Tokyo_Tower" target="_blank" rel="noopener">Tokyo Tower</a> (Tokio)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Forbidden_City" target="_blank" rel="noopener">Forbidden City</a> (Peking)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Washington_Monument" target="_blank" rel="noopener">Washington Monument</a> (Washington)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Parliament_Hill" target="_blank" rel="noopener">Parliament Hill</a> (Ottawa)</li>
+                <li><a href="https://en.wikipedia.org/wiki/Cathedral_of_Bras%C3%ADlia" target="_blank" rel="noopener">Cathedral of Brasília</a> (Brasilia)</li>
+            </ul>
+
+            <h3>Flagcdn.com (liput)</h3>
+            <p>
+                Footerin lippuviirin liput ja maalista haetaan
+                <a href="https://flagcdn.com/" target="_blank" rel="noopener">Flag CDN</a> -palvelusta (flagcdn.com).
+                Palvelu ei vaadi API-avainta. Tarkista palvelun käyttöehdot sivustolta ennen julkaisua.
+            </p>
+
+            <h3>Muut lähteet</h3>
+            <ul>
+                <li>Kirjasimet: <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a> (Nunito ja Rubik, SIL Open Font License).</li>
+                <li>Karttakuva headerin taustalla: openclipart-vectors, "world" (tiedosto openclipart-vectors-world-160811.svg). Tarkista kuvan lisenssi ja tekijä lähdesivulta ennen julkaisua.</li>
+            </ul>
+            <p>Lisää kuvien ja datan lähteet tähän, kun uusia tasoja valmistuu.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="bunting" aria-hidden="true">
+            <span class="flag flag-1"></span>
+            <span class="flag flag-2"></span>
+            <span class="flag flag-3"></span>
+            <span class="flag flag-4"></span>
+            <span class="flag flag-5"></span>
+        </div>
+        <p class="footer-legal"><a href="tietosuoja.html">Tietosuoja</a></p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

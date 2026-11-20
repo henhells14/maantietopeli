@@ -35,10 +35,33 @@
         </ul>
     </nav>
 
-    <main class="page-content">
-        <section class="page-card">
-            <h2>Yhdistä pääkaupunki</h2>
-            <p>Tämä sivu on työn alla. Täällä raahataan pääkaupungit oikeiden maiden kohdalle.</p>
+    <main class="game">
+        <!-- Peli -->
+        <section id="game" class="game-board">
+            <p id="status" class="game-status" aria-live="polite"></p>
+
+            <h2 class="game-question">Yhdistä pääkaupunki oikeaan maahan</h2>
+            <p class="game-help">Raahaa kaupunki maan kohdalle. Kosketusnäytöllä ja näppäimistöllä voit myös valita ensin kaupungin ja sitten maan.</p>
+
+            <div class="match-area">
+                <!-- Maat ja niiden pudotuspaikat (täytetään js/yhdistapaakaupunki.js:ssä) -->
+                <ul id="countries" class="country-list" aria-label="Maat"></ul>
+
+                <!-- Raahattavat pääkaupungit -->
+                <div id="bank" class="city-bank" aria-label="Pääkaupungit"></div>
+            </div>
+
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+            <button id="next-btn" class="btn" type="button" hidden>Näytä tulos</button>
+            <p class="game-credit">Liput: <a href="https://flagcdn.com/" target="_blank" rel="noopener">Flag CDN</a></p>
+        </section>
+
+        <!-- Tulos -->
+        <section id="result" class="game-board game-result" hidden>
+            <h2>Peli ohi!</h2>
+            <p id="result-text" class="result-score"></p>
+            <p id="best-text"></p>
+            <button id="restart-btn" class="btn" type="button">Uusi peli</button>
         </section>
     </main>
 

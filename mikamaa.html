@@ -35,10 +35,43 @@
         </ul>
     </nav>
 
-    <main class="page-content">
-        <section class="page-card">
-            <h2>Mikä maa?</h2>
-            <p>Tämä sivu on työn alla. Täällä etsitään pyydetty maa kartalta.</p>
+    <main class="game">
+        <!-- Latausviesti -->
+        <p id="loading" class="game-message">Ladataan karttaa...</p>
+
+        <!-- Virheviesti, jos kartan lataus epäonnistuu -->
+        <div id="error" class="game-message game-error" role="alert" hidden>
+            <p>Kartan lataus epäonnistui. Tarkista nettiyhteys ja yritä uudelleen.</p>
+            <button id="retry-btn" class="btn" type="button">Yritä uudelleen</button>
+        </div>
+
+        <!-- Peli -->
+        <section id="game" class="game-board" hidden>
+            <p id="status" class="game-status" aria-live="polite"></p>
+
+            <h2 class="game-question">Klikkaa kartalta: <span id="target-name"></span></h2>
+
+            <!-- Zoom-painikkeet -->
+            <div class="map-controls" role="group" aria-label="Kartan zoom">
+                <button id="zoom-out" class="map-btn" type="button" aria-label="Loitonna">&minus;</button>
+                <button id="zoom-in" class="map-btn" type="button" aria-label="Lähennä">+</button>
+                <button id="zoom-reset" class="map-btn map-btn-wide" type="button">Kartta kokoon</button>
+            </div>
+
+            <!-- Kartta liitetään tähän (js/mikamaa.js) -->
+            <div id="map-viewport" class="map-viewport"></div>
+            <p class="game-credit">Kartta: <a href="https://commons.wikimedia.org/wiki/File:BlankMap-World.svg" target="_blank" rel="noopener">Wikimedia Commons</a> (public domain)</p>
+
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+            <button id="next-btn" class="btn" type="button" hidden>Seuraava</button>
+        </section>
+
+        <!-- Tulos -->
+        <section id="result" class="game-board game-result" hidden>
+            <h2>Peli ohi!</h2>
+            <p id="result-text" class="result-score"></p>
+            <p id="best-text"></p>
+            <button id="restart-btn" class="btn" type="button">Uusi peli</button>
         </section>
     </main>
 

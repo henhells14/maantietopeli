@@ -1,0 +1,166 @@
+/* ==========================================================
+   Koostesivu
+   Käyttää style.css:n värimuuttujia. Mobile-first:
+   1 sarake, 2 saraketta 600px:stä ja 3 saraketta 900px:stä ylöspäin.
+   ========================================================== */
+
+.scoreboard {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* Kokonaispisteet */
+.total-card {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem 1rem;
+    border-radius: 24px;
+    background-color: var(--white);
+    text-align: center;
+}
+
+.total-card h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--blue-dark);
+}
+
+.total-score {
+    margin: 0.25rem 0 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    line-height: 1.1;
+    color: var(--blue-darker);
+}
+
+.total-title {
+    margin: 0.75rem 0 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+}
+
+/* Edistymispalkit (kokonaispalkki ja pelikohtaiset palkit) */
+progress {
+    width: 100%;
+    max-width: 480px;
+    height: 20px;
+    border: 0;
+    border-radius: 10px;
+    background-color: var(--blue-light);
+    overflow: hidden;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+progress::-webkit-progress-bar {
+    background-color: var(--blue-light);
+}
+
+progress::-webkit-progress-value {
+    background-color: var(--blue-dark);
+    border-radius: 10px;
+}
+
+progress::-moz-progress-bar {
+    background-color: var(--blue-dark);
+    border-radius: 10px;
+}
+
+/* Pelikortit */
+.score-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.score-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.25rem 1rem;
+    border-radius: 24px;
+    background-color: var(--white);
+    text-align: center;
+}
+
+.score-card h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--blue-dark);
+}
+
+.score-card-result {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.score-card.unplayed .score-card-result {
+    font-size: 1.1rem;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.score-card-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 0.25rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 14px;
+    background-color: var(--blue-dark);
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.score-card-link:hover,
+.score-card-link:focus-visible {
+    background-color: var(--blue-darker);
+}
+
+/* Nollauspainike */
+.reset-btn {
+    display: block;
+    min-height: 44px;
+    margin: 2rem auto 0;
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--blue-dark);
+    border-radius: 14px;
+    background-color: transparent;
+    color: var(--blue-darker);
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.reset-btn:hover,
+.reset-btn:focus-visible {
+    background-color: var(--white);
+}
+
+@media (min-width: 600px) {
+    .score-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .total-score {
+        font-size: 4rem;
+    }
+}
+
+@media (min-width: 900px) {
+    .scoreboard {
+        padding: 2rem;
+    }
+
+    .score-cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+}

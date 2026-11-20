@@ -104,9 +104,9 @@ Päivitetty 2026-11-09. Yhteenveto etusivun ja tason 3 (Tunnista kaupunki) suunn
 ## Avoimet asiat
 
 - **Lisenssit:** flagcdn.comin ja karttakuvan (`assets/openclipart-vectors-world-160811.svg`) lisenssi ja tekijä on tarkistettava ennen julkaisua.
-- **Etusivun kuvien lähteet ja lisenssit:** `Man_suicase.png`, `clker-free-vector-images-map-29903.svg`, `godsfavoritearts-ai-generated-8861653.svg` (tiedostonimen mukaan tekoälyllä tuotettu), `gdj-international2.webp` (pienennetty versio kuvasta `gdj-international-1751293.svg`) ja headerin `openclipart-vectors-world-160811.svg`. Tekijä ja lisenssi tuntematta. Merkitty `info.html`:ään, täydennettävä ennen julkaisua.
+- **Etusivun kuvien lähteet ja lisenssit:** `Man_suicase.png`, `clker-free-vector-images-map-29903.svg`, `godsfavoritearts-ai-generated-8861653-2.webp` (pienennetty versio kuvasta `godsfavoritearts-ai-generated-8861653.svg`, tiedostonimen mukaan tekoälyllä tuotettu), `gdj-international2.webp` (pienennetty versio kuvasta `gdj-international-1751293.svg`) ja headerin `openclipart-vectors-world-160811.svg`. Tekijä ja lisenssi tuntematta. Merkitty `info.html`:ään, täydennettävä ennen julkaisua.
 - **Flag CDN:** tekijä Flagpedia.net toivoo takaisinlinkkiä (lisätty `info.html`:ään). Käyttöehdot tarkistettava ennen julkaisua.
-- **Etusivun kuvien koko:** Lippupeli-kortin kuva pienennettiin (`gdj-international-1751293.svg` 5,2 MB -> `gdj-international2.webp` 80 kt). Seuraavaksi raskain on `godsfavoritearts-ai-generated-8861653.svg` (696 kt), jonka voi pienentää samalla tavalla.
+- **Etusivun kuvien koko:** Korttikuvat pienennettiin: `gdj-international-1751293.svg` 5,2 MB -> `gdj-international2.webp` 80 kt ja `godsfavoritearts-ai-generated-8861653.svg` 696 kt -> `godsfavoritearts-ai-generated-8861653-2.webp` 34 kt. Alkuperäiset tiedostot ovat vain git-historiassa.
 - **Tekijät:** `info.html`:n "Tekijät"-osio ja README:n `[Tekijän nimi]` -paikkatekstit täydennettävä.
 - **World Bank -aineiston lisenssi:** tarkistettava ennen julkaisua (Tietovisa käyttää sen väkilukuja ja pinta-aloja).
 - **`localStorage`-avaimet:** sovittava yhdessä kooste.js:n kanssa.

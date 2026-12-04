@@ -43,7 +43,7 @@ Projekti on jaettu yhteisiin sivuihin sekä jokaisen tiimiläisen omaan interakt
 
 ### Yhteiset sivut
 
-- **`index.html` (Etusivu):** Sivuston esittely ja teeman mukainen visuaalinen ilme. Sisältää päänavigaation.
+- **`index.html` (Etusivu):** Maapallohahmo, tervetuloteksti ja pokaali (CSS Grid) sekä viisi pelikorttia, jotka nousevat footerista hiirellä, näppäimistöllä tai napautuksella (`css/etusivu.css`, `js/etusivu.js`).
     
       
     
@@ -67,28 +67,28 @@ Projekti on jaettu yhteisiin sivuihin sekä jokaisen tiimiläisen omaan interakt
         
           
         
-2. **Taso 2: Mikä maa? (SVG-interaktio) – _[Tekijän nimi]_**
+2. **Taso 2: Karttataituri (SVG-interaktio) – _[Tekijän nimi]_**
     
       
     - Käyttäjän tulee etsiä ja klikata pyydetty maa interaktiivisesta SVG-kartasta (Wikimedia Commonsin `BlankMap-World.svg`, public domain, tiedosto `assets/BlankMap-World.svg`). Yhdessä pelissä on 5 maata ja jokaiseen kaksi yritystä: oikea ensimmäisellä yrityksellä antaa 2 pistettä ja toisella 1 pisteen (enintään 10 pistettä). Karttaa voi zoomata painikkeilla ja vierittää, mikä helpottaa pelaamista mobiilissa. Paras tulos tallentuu `localStorage`en avaimella `mikamaa`. Kartta ei ole käytettävissä näppäimistöllä.
         
           
         
-3. **Taso 3: Tunnista kaupunki (Kuvan tunnistus & Monivalinta) – _[Tekijän nimi]_**
+3. **Taso 3: Kaupunkigalleria (Kuvan tunnistus & Monivalinta) – _[Tekijän nimi]_**
     
       
     - Ruudulla näytetään kuva pääkaupungin tunnetusta maamerkistä, joka haetaan Wikipedian API:sta. Käyttäjä valitsee neljästä vaihtoehdosta oikean kaupungin. Yhdessä pelissä on 5 kuvaa, ja jokaisesta oikeasta vastauksesta saa yhden pisteen. Paras tulos tallentuu `localStorage`en avaimella `tunnistakaupunki`. "Uusi peli" arpoo uudet kaupungit.
         
           
         
-4. **Taso 4: Tietovisa – Suurempi vai pienempi? (Datan vertailu) – _[Tekijän nimi]_**
+4. **Taso 4: Arvaa suurempi (Datan vertailu) – _[Tekijän nimi]_**
     
       
     - World Bankin API:sta haetaan maiden väkiluvut ja pinta-alat (jos haku epäonnistuu, käytetään varakopiota `assets/maatiedot-varakopio.json`). Peli näyttää kaksi maata, ja pelaaja arvaa, kummassa on enemmän asukkaita tai kumpi on pinta-alaltaan suurempi (kysymys vaihtelee satunnaisesti). Yhdessä pelissä on 10 kysymystä: oikeasta vastauksesta saa yhden pisteen, ja jokainen kolmas oikea vastaus peräkkäin antaa lisäpisteen (putkibonus), joten enimmäispisteet ovat 13. Paras tulos tallentuu `localStorage`en avaimella `tietovisa`.
         
           
         
-5. **Taso 5: Yhdistä pääkaupunki (Drag & Drop) – _[Tekijän nimi]_**
+5. **Taso 5: Pääkaupunkivisa (Drag & Drop) – _[Tekijän nimi]_**
     
       
     - HTML5 Drag & Drop -ominaisuutta hyödyntävä yhdistelytehtävä, jossa raahataan pääkaupungit oikeiden maiden kohdalle. Yhdessä pelissä on 5 maata ja 5 pääkaupunkia. Oikein yhdistetty kaupunki jää paikalleen ja väärä palaa takaisin heti pudotuksessa. Piste tulee, jos pari meni oikein ensimmäisellä yrityksellä (enintään 5 pistettä). Koska natiivi raahaus ei toimi luotettavasti kaikilla kosketusnäytöillä, kaupungin voi vaihtoehtoisesti valita napauttamalla ensin kaupunkia ja sitten maata (toimii myös näppäimistöllä). Maiden liput haetaan Flag CDN -palvelusta. Paras tulos tallentuu `localStorage`en avaimella `yhdistapaakaupunki`.
@@ -103,10 +103,10 @@ Jokainen peli tallentaa **parhaan tuloksensa** selaimen `localStorage`en numeron
 | Peli | Sivu | Avain | Enimmäispisteet |
 | --- | --- | --- | --- |
 | Lippupeli | `lippupeli.html` | `lippupeli` | 10 |
-| Mikä maa? | `mikamaa.html` | `mikamaa` | 10 |
-| Tunnista kaupunki | `tunnistakaupunki.html` | `tunnistakaupunki` | 5 |
-| Yhdistä pääkaupunki | `yhdistapaakaupunki.html` | `yhdistapaakaupunki` | 5 |
-| Tietovisa | `tietovisa.html` | `tietovisa` | 13 |
+| Karttataituri | `mikamaa.html` | `mikamaa` | 10 |
+| Kaupunkigalleria | `tunnistakaupunki.html` | `tunnistakaupunki` | 5 |
+| Pääkaupunkivisa | `yhdistapaakaupunki.html` | `yhdistapaakaupunki` | 5 |
+| Arvaa suurempi | `tietovisa.html` | `tietovisa` | 13 |
 
 ## 📁 Tiedostorakenne
 
@@ -129,21 +129,23 @@ Plaintext
 ├── yhdistapaakaupunki.html
 ├── css/
 │   ├── style.css            (Yhteinen tyylitiedosto)
+│   ├── etusivu.css          (Etusivun asettelu)
 │   ├── kooste.css           (Koostesivun tyylit)
 │   ├── lippupeli.css        (Lippupelin omat tyylit)
-│   ├── mikamaa.css          (Mikä maa? -pelin tyylit)
-│   ├── tunnistakaupunki.css (Tunnista kaupunki -pelin tyylit)
-│   ├── tietovisa.css        (Tietovisan tyylit)
-│   └── yhdistapaakaupunki.css (Yhdistä pääkaupunki -pelin tyylit)
+│   ├── mikamaa.css          (Karttataituri-pelin tyylit)
+│   ├── tunnistakaupunki.css (Kaupunkigalleria -pelin tyylit)
+│   ├── tietovisa.css        (Arvaa suurempi -pelin tyylit)
+│   └── yhdistapaakaupunki.css (Pääkaupunkivisan tyylit)
 ├── js/
 │   ├── main.js              (Yhteiset toiminnot: hampurilaisvalikko)
 │   ├── index.js             (Lippuviirin satunnaiset liput, ladataan kaikilla sivuilla)
+│   ├── etusivu.js           (Pelikorttien napautus kosketusnäytöllä)
 │   ├── kooste.js            (Pisteiden luku localStoragesta, arvonimi, nollaus)
 │   ├── lippupeli.js         (Lippupelin pelilogiikka ja pisteiden tallennus)
-│   ├── mikamaa.js           (Mikä maa? -pelin logiikka)
-│   ├── tunnistakaupunki.js  (Tunnista kaupunki -pelin logiikka)
-│   ├── tietovisa.js         (Tietovisan logiikka)
-│   └── yhdistapaakaupunki.js (Yhdistä pääkaupunki -pelin logiikka)
+│   ├── mikamaa.js           (Karttataituri-pelin logiikka)
+│   ├── tunnistakaupunki.js  (Kaupunkigalleria -pelin logiikka)
+│   ├── tietovisa.js         (Arvaa suurempi -pelin logiikka)
+│   └── yhdistapaakaupunki.js (Pääkaupunkivisan logiikka)
 ├── assets/                  (Kuvat ja SVG-kartat, lähteet info.html:ssä)
 └── docs/
     └── suunnitelmat.md      (Suunnitteluratkaisut ja avoimet asiat)

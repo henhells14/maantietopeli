@@ -102,6 +102,12 @@ Päivitetty 2026-12-04. Yhteenveto etusivun, viiden pelin ja muiden sivujen suun
 - `tietosuoja.html`: yleinen pohja, ei evästeitä eikä henkilötietoja, pisteet vain selaimen Local Storagessa, ulkopuoliset palvelut luetteloitu.
 - `README.md`: taso 3 päivitetty monivalinnaksi, REST Countries korvattu maininnalla Flag CDN:stä ja Wikipedia API:sta.
 
+## Etusivun uusi layout (2026-12-04, haara etusivu-layout)
+
+- Mockup: `docs/mock-up/`. Tyylit `css/etusivu.css`, napautus `js/etusivu.js`.
+- Pelien näkyvät nimet: Karttataituri, Kaupunkigalleria, Lippupeli, Pääkaupunkivisa, Arvaa suurempi. Tiedostonimet ja `localStorage`-avaimet ennallaan.
+- Kuvat: hahmot, pokaalit ja arvonimikuvat Maria Vilen; maapallohahmo, pokaali ja puolipallo Google Gemini.
+
 ## Avoimet asiat
 
 - **Lisenssit:** flagcdn.comin ja karttakuvan (`assets/openclipart-vectors-world-160811.svg`) lisenssi ja tekijä on tarkistettava ennen julkaisua.

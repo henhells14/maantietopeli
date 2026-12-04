@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Rubik:wght@800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/etusivu.css">
 </head>
 <body>
 
@@ -25,41 +26,90 @@
         </button>
         <ul id="nav-menu">
             <li><a href="index.html" class="active">Etusivu</a></li>
-            <li><a href="mikamaa.html">Mikä maa?</a></li>
-            <li><a href="tunnistakaupunki.html">Tunnista kaupunki</a></li>
+            <li><a href="mikamaa.html">Karttataituri</a></li>
+            <li><a href="tunnistakaupunki.html">Kaupunkigalleria</a></li>
             <li><a href="lippupeli.html">Lippupeli</a></li>
-            <li><a href="yhdistapaakaupunki.html">Yhdistä pääkaupunki</a></li>
-            <li><a href="tietovisa.html">Tietovisa</a></li>
+            <li><a href="yhdistapaakaupunki.html">Pääkaupunkivisa</a></li>
+            <li><a href="tietovisa.html">Arvaa suurempi</a></li>
             <li><a href="kooste.html">Koostesivu</a></li>
             <li><a href="info.html">Infosivu</a></li>
         </ul>
     </nav>
 
     <main>
-        <!-- Esittely -->
-        <section class="intro">
-            <p>Peruskoululaisille suunnattu verkkosovellus, jossa maantietoa opitaan pelaamalla. 
-                Sivusto koostuu etusivusta, viidestä pelillisestä harjoitussivusta, pistekoosteesta ja infosivusta.</p><br>
-             
-                
-            <p>Sivuston tarkoituksena on lisätä nuorten kiinnostusta maantietoon pelillistämällä oppimista. Sovellus ei ole kattava maantiedon opas, 
-                    vaan keskittyy harjoituksiin, joista käyttäjä saa pisteitä suoriutumisensa mukaan. Sivusto skaalautuu eri päätelaitteille.</p>
-            <!-- Kuva tulee taustakuvana (css/style.css, .intro-image) -->
-            <div class="intro-image" role="img" aria-label="Maapalloa pohtiva hahmo"></div>
-        </section>
+        <!-- Yläosa: maapallomies, esittelyteksti ja pokaali (CSS Grid) -->
+        <div class="hero">
+            <div class="crop crop-pallo">
+                <img src="assets/Maantieto2-pallo.webp" alt="Maapallohahmo pitää pokaalia">
+            </div>
+            <div class="hero-main">
+            <section class="hero-text">
+                <h2>Tervetuloa seikkailuun ympäri maailman!</h2>
+                <p>Oletko valmis pakkaamaan repun ja hyppäämään maailmanympärimatkalle suoraan omalta ruudultasi? Opi Maantietoa Hauskasti on paikka, jossa maantieto ei ole tylsää ulkoa opettelua, vaan jännittävä peli täynnä yllätyksiä!</p>
+                <p>Täällä pääset testaamaan taitojasi, oppimaan uutta ja keräämään pisteitä omaan tulostauluusi. Jokainen peli on oma haasteensa – uskallatko kokeilla niitä kaikkia?</p>
+                <p>🏆 Kerää pisteet talteen! Jokaisesta pelistä saat pisteitä, jotka tallentuvat automaattisesti omaan <a href="kooste.html">Tulostauluusi</a>. Käy kurkkaamassa, kuinka korkealle pisteesi nousevat – ja haasta vaikka kaverisi mukaan!</p>
+                <p class="hero-cta">Nyt menoksi – valitse ensimmäinen peli ja aloita matkasi!</p>
+            </section>
 
-        <!-- Pelikortit -->
-        <section class="cards" aria-label="Pelit">
-            <a href="mikamaa.html" class="card card-map">
-                <span>Mikä maa?</span>
-            </a>
-            <a href="tunnistakaupunki.html" class="card card-city">
-                <span>Tunnista kaupunki</span>
-            </a>
-            <a href="lippupeli.html" class="card card-flag">
-                <span>Lippupeli</span>
-            </a>
-        </section>
+                <!-- Arvonimet vierekkäin tekstilaatikon alla -->
+                <ul class="rank-grid" aria-label="Arvonimet">
+                    <li>
+                        <img src="assets/aloittelija.webp" alt="">
+                        <span>Aloittelija</span>
+                    </li>
+                    <li>
+                        <img src="assets/harjoittelija.webp" alt="">
+                        <span>Harjoittelija</span>
+                    </li>
+                    <li>
+                        <img src="assets/mestari.webp" alt="">
+                        <span>Mestari</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="crop crop-pokaali">
+                <img src="assets/Maantieto2-pokaali.webp" alt="">
+            </div>
+        </div>
+
+        <!-- Footerista nousevat pelikortit, taustalla maapallon puolikas -->
+        <nav class="game-dock" aria-label="Pelit">
+            <div class="crop dock-globe" aria-hidden="true">
+                <img src="assets/puolipallo.webp" alt="">
+            </div>
+            <ul class="game-list">
+                <li>
+                    <a href="tietovisa.html" class="game-card">
+                        <span>Arvaa suurempi</span>
+                        <img src="assets/arvaa_suurempi_hahmo.webp" alt="">
+                    </a>
+                </li>
+                <li>
+                    <a href="tunnistakaupunki.html" class="game-card">
+                        <span>Kaupunkigalleria</span>
+                        <img src="assets/kaupunkigalleria_hahmo.webp" alt="">
+                    </a>
+                </li>
+                <li>
+                    <a href="lippupeli.html" class="game-card">
+                        <span>Lippupeli</span>
+                        <img src="assets/lippupeli_hahmo.webp" alt="">
+                    </a>
+                </li>
+                <li>
+                    <a href="yhdistapaakaupunki.html" class="game-card">
+                        <span>Pääkaupunkivisa</span>
+                        <img src="assets/paakaupunkivisa_hahmo.webp" alt="">
+                    </a>
+                </li>
+                <li>
+                    <a href="mikamaa.html" class="game-card">
+                        <span>Karttataituri</span>
+                        <img src="assets/karttataituri_hahmo.webp" alt="">
+                    </a>
+                </li>
+            </ul>
+        </nav>
     </main>
 
     <!-- Alaosa: lippuviiri -->
@@ -76,5 +126,6 @@
 
     <script src="js/main.js"></script>
     <script src="js/index.js"></script>
+    <script src="js/etusivu.js"></script>
 </body>
 </html>

@@ -1,0 +1,282 @@
+/* ==========================================================
+   Etusivu: maapallomies, tekstilaatikko, pokaali ja
+   footerista nousevat pelikortit (docs/mock-up/)
+   ========================================================== */
+
+/* ---------- Yläosa ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+}
+
+.hero-text {
+    padding: 1.25rem;
+    border-radius: 32px;
+    background-color: var(--white);
+    color: #000;
+    font-weight: 700;
+}
+
+.hero-text h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+    line-height: 1.2;
+    text-align: center;
+}
+
+.hero-text .hero-cta {
+    font-size: 1.2em;
+    text-align: center;
+}
+
+/* Kuvat ovat 800x450-pohjia, joissa on paljon tyhjää. Rajataan näkyviin vain hahmo. */
+.crop {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.crop img {
+    position: absolute;
+    max-width: none;
+}
+
+.crop-pallo { aspect-ratio: 245 / 228; max-width: 200px; }
+.crop-pallo img { width: 326.5%; left: -19.2%; top: -60.5%; }
+
+.crop-pokaali { aspect-ratio: 135 / 198; max-width: 220px; display: none; }
+.crop-pokaali img { width: 592.6%; left: -446%; top: -69%; }
+
+/* ---------- Pelikortit (mobiili: otsikkopalkit allekkain) ---------- */
+.game-dock {
+    position: relative;
+    isolation: isolate;
+}
+
+.dock-globe {
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, 700px);
+    aspect-ratio: 450 / 160;
+}
+
+.dock-globe img { width: 177.8%; left: -41.5%; top: -182%; }
+
+.game-list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0 1rem;
+    list-style: none;
+}
+
+.game-card {
+    display: block;
+    overflow: hidden;
+    border-radius: 24px;
+    background-color: var(--white);
+    color: var(--white);
+    text-decoration: none;
+}
+
+.game-card span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    padding: 0 0.5rem;
+    background-color: var(--blue-dark);
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+    font-weight: 700;
+    text-align: center;
+}
+
+.game-card img {
+    display: block;
+    width: 100%;
+    height: 0;
+    object-fit: contain;
+    transition: height 0.3s ease, padding 0.3s ease;
+}
+
+.game-card:focus-visible {
+    outline: 4px solid var(--white);
+}
+
+.game-card:focus-visible img,
+.game-card.raised img {
+    height: 240px;
+    padding: 0.75rem;
+}
+
+@media (hover: hover) {
+    .game-card:hover img {
+        height: 240px;
+        padding: 0.75rem;
+    }
+}
+
+/* Footer kiinni korttien alareunaan */
+.site-footer {
+    margin-top: 0;
+}
+
+/* Viirin naru */
+.bunting {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.bunting::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 5%;
+    right: 5%;
+    height: 56px;
+    border-bottom: 3px solid var(--blue-light);
+    border-radius: 0 0 50% 50%;
+}
+
+.flag {
+    position: relative;
+}
+
+/* ---------- Työpöytä ---------- */
+@media (min-width: 900px) {
+    .hero {
+        grid-template-columns: minmax(140px, 1fr) minmax(0, 3fr) minmax(140px, 1fr);
+        gap: 0.5rem;
+        padding: 3rem 1rem;
+    }
+
+    .hero-text {
+        padding: 1.5rem 3rem;
+    }
+
+    .crop-pallo { max-width: 360px; }
+    .crop-pokaali { display: block; }
+
+    /* Kortit rivissä, näkyvissä vain otsikko */
+    .game-list {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: clamp(0.75rem, 4vw, 6rem);
+        overflow: hidden;
+        padding: 0 4vw;
+    }
+
+    .game-card {
+        height: 340px;
+        border-radius: 24px 24px 0 0;
+        transform: translateY(calc(100% - 64px));
+        transition: transform 0.3s ease;
+    }
+
+    .game-card img,
+    .game-card:focus-visible img,
+    .game-card.raised img {
+        height: 276px;
+        padding: 1rem;
+    }
+
+    .game-card:focus-visible,
+    .game-card.raised {
+        transform: translateY(0);
+    }
+
+    .game-card:focus-visible {
+        outline-offset: -4px;
+    }
+
+    .dock-globe {
+        width: min(60%, 900px);
+    }
+}
+
+@media (min-width: 900px) and (hover: hover) {
+    .game-card:hover {
+        transform: translateY(0);
+    }
+
+    .game-card:hover img {
+        height: 276px;
+        padding: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-card,
+    .game-card img {
+        transition: none;
+    }
+}
+
+/* Mockupin mukaan etusivulla header ja valikko ovat matalat, jotta kortit näkyvät */
+@media (min-width: 900px) {
+    .site-header {
+        min-height: 110px;
+    }
+
+    .main-nav a {
+        min-height: 48px;
+        font-size: 1.05rem;
+    }
+
+    .hero {
+        padding: 1.5rem 1rem;
+    }
+
+    .hero-text p {
+        margin: 0.5rem 0;
+    }
+}
+
+/* ---------- Arvonimet tekstilaatikon alla ---------- */
+.hero-main {
+    display: grid;
+    gap: 1rem;
+}
+
+.rank-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+    font-weight: 700;
+}
+
+.rank-grid img {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+}
+
+/* ---------- Footer aina ikkunan alalaidassa ---------- */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+/* Ylimääräinen tila jää korttien yläpuolelle, joten kortit pysyvät footerissa */
+.game-dock {
+    margin-top: auto;
+}

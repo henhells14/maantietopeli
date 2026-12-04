@@ -356,3 +356,16 @@ img {
         font-size: 1.05rem;
     }
 }
+
+/* Pelisivuilla footer pysyy ikkunan alalaidassa, vaikka sisältöä on vähän */
+body:has(main.game) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main.game {
+    flex: 1 0 auto;
+    width: 100%; /* flex-sarakkeessa auto-marginaalit muuten kutistaisivat leveyden */
+    align-content: start;
+}

@@ -37,18 +37,25 @@
     </nav>
 
     <main class="scoreboard">
-        <!-- Kokonaispisteet ja arvonimi (täytetään js/kooste.js:ssä) -->
-        <section class="total-card" aria-labelledby="total-heading">
-            <h2 id="total-heading">Pisteesi yhteensä</h2>
-            <p class="total-score"><span id="total-score">0</span> / <span id="total-max">0</span></p>
-            <progress id="total-bar" value="0" max="100" aria-label="Kokonaispisteet prosentteina"></progress>
-            <p class="total-title" id="total-title"></p>
-        </section>
+        <!-- Koristekuvat sivuilla, näkyvät vain leveillä näytöillä -->
+        <img class="side-image" src="assets/Maantieto2-pallo2.webp" alt="">
 
-        <!-- Yksi kortti per peli -->
-        <section id="game-cards" class="score-cards" aria-label="Pisteet pelikohtaisesti"></section>
+        <div class="score-main">
+            <!-- Kokonaispisteet ja arvonimi (täytetään js/kooste.js:ssä) -->
+            <section class="total-card" aria-labelledby="total-heading">
+                <h2 id="total-heading">Pisteesi yhteensä</h2>
+                <p class="total-score"><span id="total-score">0</span> / <span id="total-max">0</span></p>
+                <progress id="total-bar" value="0" max="100" aria-label="Kokonaispisteet prosentteina"></progress>
+                <p class="total-title" id="total-title"></p>
+            </section>
 
-        <button id="reset-btn" class="reset-btn" type="button">Nollaa kaikki pisteet</button>
+            <!-- Yksi kortti per peli -->
+            <section id="game-cards" class="score-cards" aria-label="Pisteet pelikohtaisesti"></section>
+
+            <button id="reset-btn" class="reset-btn" type="button">Nollaa kaikki pisteet</button>
+        </div>
+
+        <img class="side-image" src="assets/kultapokaali.webp" alt="">
     </main>
 
     <!-- Alaosa: lippuviiri -->

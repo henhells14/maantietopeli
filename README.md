@@ -47,7 +47,7 @@ Projekti on jaettu yhteisiin sivuihin sekä jokaisen tiimiläisen omaan interakt
     
       
     
-- **`kooste.html` (Tulostaulu):** Lukee JavaScriptillä kaikkien pelitasojen parhaat pisteet `localStorage`-muistista (`js/kooste.js`). Näyttää kokonaispisteet, edistymispalkin, arvonimen (esim. "Kartanlukija" tai "Maantieteen mestari") ja pelikohtaiset pisteet sekä linkit peleihin. Sivulla on myös painike, joka nollaa kaikki pisteet vahvistuksen jälkeen.
+- **`kooste.html` (Tulostaulu):** Lukee JavaScriptillä kaikkien pelitasojen parhaat pisteet `localStorage`-muistista (`js/kooste.js`). Näyttää kokonaispisteet, edistymispalkin, arvonimen ja sen hahmokuvan (Aloittelija alle 34 %, Harjoittelija alle 67 %, muuten Mestari) ja pelikohtaiset pisteet sekä linkit peleihin. Sivulla on myös painike, joka nollaa kaikki pisteet vahvistuksen jälkeen.
     
       
     

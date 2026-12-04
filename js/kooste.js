@@ -17,11 +17,9 @@ const GAMES = [
 // Arvonimet kokonaispisteiden prosenttiosuuden mukaan.
 // Lista käydään läpi järjestyksessä: ensimmäinen, jonka raja ei ylity, voittaa.
 const TITLES = [
-    { below: 20, title: "Maantieteen aloittelija" },
-    { below: 40, title: "Kartanlukija" },
-    { below: 60, title: "Matkailija" },
-    { below: 80, title: "Maailmanmatkaaja" },
-    { below: Infinity, title: "Maantieteen mestari" }
+    { below: 34, title: "Aloittelija", image: "assets/aloittelija.webp" },
+    { below: 67, title: "Harjoittelija", image: "assets/harjoittelija.webp" },
+    { below: Infinity, title: "Mestari", image: "assets/mestari.webp" }
 ];
 
 // Sivun elementit
@@ -29,6 +27,7 @@ const totalScoreEl = document.getElementById("total-score");
 const totalMaxEl = document.getElementById("total-max");
 const totalBarEl = document.getElementById("total-bar");
 const totalTitleEl = document.getElementById("total-title");
+const totalImageEl = document.getElementById("total-image");
 const cardsEl = document.getElementById("game-cards");
 const resetBtn = document.getElementById("reset-btn");
 
@@ -51,9 +50,9 @@ function readScore(game) {
     }
 }
 
-// Palauttaa arvonimen prosenttiosuuden perusteella
+// Palauttaa arvonimen (nimi ja kuva) prosenttiosuuden perusteella
 function getTitle(percent) {
-    return TITLES.find((entry) => percent < entry.below).title;
+    return TITLES.find((entry) => percent < entry.below);
 }
 
 // Luo yhden pelin kortin
@@ -107,7 +106,9 @@ function render() {
     totalScoreEl.textContent = total;
     totalMaxEl.textContent = totalMax;
     totalBarEl.value = percent;
-    totalTitleEl.textContent = `${getTitle(percent)} (${percent} %)`;
+    const rank = getTitle(percent);
+    totalTitleEl.textContent = `${rank.title} (${percent} %)`;
+    totalImageEl.src = rank.image;
 }
 
 // Nollaa kaikkien pelien pisteet vahvistuksen jälkeen

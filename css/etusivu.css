@@ -45,8 +45,11 @@
     max-width: none;
 }
 
-.crop-pallo { aspect-ratio: 245 / 228; max-width: 200px; }
-.crop-pallo img { width: 326.5%; left: -19.2%; top: -60.5%; }
+.hero-pallo {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+}
 
 .crop-pokaali { aspect-ratio: 135 / 198; max-width: 220px; display: none; }
 .crop-pokaali img { width: 592.6%; left: -446%; top: -69%; }
@@ -162,7 +165,7 @@
         padding: 1.5rem 3rem;
     }
 
-    .crop-pallo { max-width: 360px; }
+    .hero-pallo { max-width: 360px; }
     .crop-pokaali { display: block; }
 
     /* Kortit rivissä, näkyvissä vain otsikko */

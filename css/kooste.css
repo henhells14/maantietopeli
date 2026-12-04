@@ -34,6 +34,14 @@
     color: var(--blue-darker);
 }
 
+.total-image {
+    display: block;
+    width: 100%;
+    height: 180px;
+    margin-top: 0.75rem;
+    object-fit: contain;
+}
+
 .total-title {
     margin: 0.75rem 0 0;
     font-size: 1.3rem;

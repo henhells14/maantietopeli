@@ -17,6 +17,7 @@
 }
 
 .game {
+    --board-width: 760px; /* pelilaatikon leveys, ks. style.css */
     max-width: 760px;
     margin: 0 auto;
     padding: 1rem;

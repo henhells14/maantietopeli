@@ -1,0 +1,258 @@
+{
+ "source": "World Bank (SP.POP.TOTL, AG.SRF.TOTL.K2)",
+ "retrieved": "2026-12-04",
+ "countries": {
+  "fi": {
+   "population": 5646436,
+   "area": 338485
+  },
+  "se": {
+   "population": 10596620,
+   "area": 528860
+  },
+  "no": {
+   "population": 5610870,
+   "area": 624500
+  },
+  "dk": {
+   "population": 6009169,
+   "area": 42920
+  },
+  "is": {
+   "population": 392404,
+   "area": 103000
+  },
+  "de": {
+   "population": 83491249,
+   "area": 357680
+  },
+  "fr": {
+   "population": 68720337,
+   "area": 606410
+  },
+  "es": {
+   "population": 49355143,
+   "area": 505981.25
+  },
+  "pt": {
+   "population": 10804871,
+   "area": 92230
+  },
+  "it": {
+   "population": 58915656,
+   "area": 302070
+  },
+  "gb": {
+   "population": 69487000,
+   "area": 243610
+  },
+  "ie": {
+   "population": 5484367,
+   "area": 70280
+  },
+  "nl": {
+   "population": 18087633,
+   "area": 41540
+  },
+  "be": {
+   "population": 11941781,
+   "area": 30689.17
+  },
+  "ch": {
+   "population": 9092436,
+   "area": 41290.7
+  },
+  "at": {
+   "population": 9208163,
+   "area": 83879
+  },
+  "pl": {
+   "population": 36435861,
+   "area": 313940
+  },
+  "cz": {
+   "population": 10886878,
+   "area": 78871.42
+  },
+  "hu": {
+   "population": 9514251,
+   "area": 93030
+  },
+  "gr": {
+   "population": 10413962,
+   "area": 131960
+  },
+  "tr": {
+   "population": 85878556,
+   "area": 785350
+  },
+  "ua": {
+   "population": 38980376,
+   "area": 603550
+  },
+  "ru": {
+   "population": 143513328,
+   "area": 17125190
+  },
+  "ee": {
+   "population": 1366475,
+   "area": 45340
+  },
+  "lv": {
+   "population": 1847785,
+   "area": 64590
+  },
+  "lt": {
+   "population": 2888774,
+   "area": 65290
+  },
+  "ro": {
+   "population": 19020271,
+   "area": 238397
+  },
+  "bg": {
+   "population": 6433302,
+   "area": 111000
+  },
+  "hr": {
+   "population": 3876200,
+   "area": 88070
+  },
+  "eg": {
+   "population": 118365995,
+   "area": 1001450
+  },
+  "ng": {
+   "population": 237527782,
+   "area": 923768
+  },
+  "za": {
+   "population": 64747319,
+   "area": 1219602
+  },
+  "ke": {
+   "population": 57532493,
+   "area": 591970
+  },
+  "ma": {
+   "population": 38430770,
+   "area": 446550
+  },
+  "dz": {
+   "population": 47435312,
+   "area": 2381740
+  },
+  "et": {
+   "population": 135472051,
+   "area": 1129818.8
+  },
+  "gh": {
+   "population": 35064272,
+   "area": 238539
+  },
+  "sn": {
+   "population": 18931966,
+   "area": 196710
+  },
+  "tn": {
+   "population": 12348573,
+   "area": 163610
+  },
+  "sa": {
+   "population": 36973555,
+   "area": 2149690
+  },
+  "ir": {
+   "population": 92417681,
+   "area": 1745150
+  },
+  "il": {
+   "population": 10122800,
+   "area": 22070
+  },
+  "pk": {
+   "population": 255219554,
+   "area": 796100
+  },
+  "in": {
+   "population": 1463865525,
+   "area": 3287263
+  },
+  "cn": {
+   "population": 1406585000,
+   "area": 9562910
+  },
+  "jp": {
+   "population": 123366734,
+   "area": 377974.71
+  },
+  "kr": {
+   "population": 51684564,
+   "area": 100460
+  },
+  "th": {
+   "population": 71619863,
+   "area": 513115
+  },
+  "vn": {
+   "population": 101598527,
+   "area": 331338.31
+  },
+  "ph": {
+   "population": 116786962,
+   "area": 300000
+  },
+  "id": {
+   "population": 285721236,
+   "area": 1916906.8
+  },
+  "au": {
+   "population": 27614411,
+   "area": 7741220
+  },
+  "nz": {
+   "population": 5324700,
+   "area": 267710
+  },
+  "ca": {
+   "population": 41651653,
+   "area": 15634410
+  },
+  "us": {
+   "population": 341784857,
+   "area": 9831510
+  },
+  "mx": {
+   "population": 131946900,
+   "area": 1957193.9
+  },
+  "cu": {
+   "population": 10937203,
+   "area": 109884.01
+  },
+  "jm": {
+   "population": 2837077,
+   "area": 10991
+  },
+  "br": {
+   "population": 212812405,
+   "area": 8510420
+  },
+  "ar": {
+   "population": 45851378,
+   "area": 2780400
+  },
+  "cl": {
+   "population": 19859921,
+   "area": 756556.4
+  },
+  "pe": {
+   "population": 34576665,
+   "area": 1285215.6
+  },
+  "co": {
+   "population": 53425635,
+   "area": 1140619.1
+  }
+ }
+}

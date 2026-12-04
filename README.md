@@ -84,7 +84,7 @@ Projekti on jaettu yhteisiin sivuihin sekä jokaisen tiimiläisen omaan interakt
 4. **Taso 4: Tietovisa – Suurempi vai pienempi? (Datan vertailu) – _[Tekijän nimi]_**
     
       
-    - World Bankin API:sta haetaan maiden väkiluvut ja pinta-alat. Peli näyttää kaksi maata, ja pelaaja arvaa, kummassa on enemmän asukkaita tai kumpi on pinta-alaltaan suurempi (kysymys vaihtelee satunnaisesti). Yhdessä pelissä on 10 kysymystä: oikeasta vastauksesta saa yhden pisteen, ja jokainen kolmas oikea vastaus peräkkäin antaa lisäpisteen (putkibonus), joten enimmäispisteet ovat 13. Paras tulos tallentuu `localStorage`en avaimella `tietovisa`.
+    - World Bankin API:sta haetaan maiden väkiluvut ja pinta-alat (jos haku epäonnistuu, käytetään varakopiota `assets/maatiedot-varakopio.json`). Peli näyttää kaksi maata, ja pelaaja arvaa, kummassa on enemmän asukkaita tai kumpi on pinta-alaltaan suurempi (kysymys vaihtelee satunnaisesti). Yhdessä pelissä on 10 kysymystä: oikeasta vastauksesta saa yhden pisteen, ja jokainen kolmas oikea vastaus peräkkäin antaa lisäpisteen (putkibonus), joten enimmäispisteet ovat 13. Paras tulos tallentuu `localStorage`en avaimella `tietovisa`.
         
           
         

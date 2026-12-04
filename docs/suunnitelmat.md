@@ -91,6 +91,7 @@ Päivitetty 2026-12-04. Yhteenveto etusivun, viiden pelin ja muiden sivujen suun
 - Aineiston tarkka lisenssi on vielä varmistamatta. `info.html`:ssä on muistutus tarkistaa se World Bankin dataluettelosta ennen julkaisua.
 
 **Toteutuksen huomioita**
+- World Bankin vastauksesta puuttuu välillä CORS-otsake (todettu curlilla 4.12.2026), jolloin selain estää haun. Peli käyttää silloin varakopiota `assets/maatiedot-varakopio.json`.
 - Kortit ovat `<button>`-elementtejä (napautus riittää), mobiilissa allekkain ja 600 px:stä ylöspäin vierekkäin.
 - Vastauksen jälkeen molempien maiden arvot näytetään, jotta pelaaja oppii.
 - Pelin perustyylit on kopioitu `css/tietovisa.css`:ään, koska jokaisella tasolla on oma tyylitiedosto.

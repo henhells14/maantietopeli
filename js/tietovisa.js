@@ -20,6 +20,11 @@ const FLAG_URL = "https://flagcdn.com/w320/"; // + maakoodi + ".png"
 // "all" on paljon nopeampi kuin yksittäisten maiden haku, joten haetaan kaikki ja suodatetaan itse
 const WORLD_BANK_URL = "https://api.worldbank.org/v2/country/all/indicator/";
 
+// Varakopio datasta. Käytetään, jos World Bankin haku epäonnistuu: palvelin jättää
+// välillä CORS-otsakkeen pois vastauksesta, jolloin selain estää haun.
+const BACKUP_URL = "assets/maatiedot-varakopio.json";
+const API_TIMEOUT_MS = 8000;
+
 // Mittarit: key = tunniste, indicator = World Bankin indikaattori
 const METRICS = {
     population: {
@@ -146,7 +151,9 @@ function showSection(section) {
 // Hakee yhden indikaattorin kaikille maille.
 // Palauttaa kartan: maakoodi (pienillä kirjaimilla) -> arvo.
 async function fetchIndicator(indicator) {
-    const response = await fetch(`${WORLD_BANK_URL}${indicator}?format=json&mrnev=1&per_page=400`);
+    const response = await fetch(`${WORLD_BANK_URL}${indicator}?format=json&mrnev=1&per_page=400`, {
+        signal: AbortSignal.timeout(API_TIMEOUT_MS)
+    });
     if (!response.ok) {
         throw new Error(`World Bank -haku epäonnistui: ${response.status}`);
     }
@@ -164,16 +171,38 @@ async function fetchIndicator(indicator) {
     return values;
 }
 
-// Hakee väkiluvut ja pinta-alat ja yhdistää ne omaan maalistaan.
-// Maat, joilta jompikumpi arvo puuttuu, jätetään pois.
-async function loadData() {
+// Hakee väkiluvut ja pinta-alat World Bankin API:sta.
+// Palauttaa listan maista, joilta löytyvät molemmat arvot.
+async function loadFromApi() {
     const [populations, areas] = await Promise.all([
         fetchIndicator(METRICS.population.indicator),
         fetchIndicator(METRICS.area.indicator)
     ]);
-    countryData = COUNTRIES
+    return COUNTRIES
         .filter((c) => populations.has(c.code) && areas.has(c.code))
         .map((c) => ({ ...c, population: populations.get(c.code), area: areas.get(c.code) }));
+}
+
+// Lukee samat tiedot projektiin tallennetusta varakopiosta
+async function loadFromBackup() {
+    const response = await fetch(BACKUP_URL);
+    if (!response.ok) {
+        throw new Error(`Varakopion haku epäonnistui: ${response.status}`);
+    }
+    const { countries } = await response.json();
+    return COUNTRIES
+        .filter((c) => countries[c.code])
+        .map((c) => ({ ...c, ...countries[c.code] }));
+}
+
+// Lataa pelin datan: ensisijaisesti API:sta, virheen sattuessa varakopiosta
+async function loadData() {
+    try {
+        countryData = await loadFromApi();
+    } catch (error) {
+        console.warn("World Bank -haku epäonnistui, käytetään varakopiota:", error);
+        countryData = await loadFromBackup();
+    }
 
     // Peliin tarvitaan 2 maata per kysymys, ja yhtä maata ei käytetä kahdesti
     if (countryData.length < QUESTIONS_PER_GAME * 2) {

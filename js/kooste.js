@@ -7,11 +7,11 @@
 // key = localStorage-avain, name = pelin nimi, max = pelin enimmäispisteet,
 // href = linkki peliin. Muuta max-arvot, kun pelit valmistuvat.
 const GAMES = [
-    { key: "mikamaa", name: "Mikä maa?", max: 10, href: "mikamaa.html" },
-    { key: "tunnistakaupunki", name: "Tunnista kaupunki", max: 5, href: "tunnistakaupunki.html" },
+    { key: "mikamaa", name: "Karttataituri", max: 10, href: "mikamaa.html" },
+    { key: "tunnistakaupunki", name: "Kaupunkigalleria", max: 5, href: "tunnistakaupunki.html" },
     { key: "lippupeli", name: "Lippupeli", max: 10, href: "lippupeli.html" },
-    { key: "yhdistapaakaupunki", name: "Yhdistä pääkaupunki", max: 5, href: "yhdistapaakaupunki.html" },
-    { key: "tietovisa", name: "Tietovisa", max: 13, href: "tietovisa.html" }
+    { key: "yhdistapaakaupunki", name: "Pääkaupunkivisa", max: 5, href: "yhdistapaakaupunki.html" },
+    { key: "tietovisa", name: "Arvaa suurempi", max: 13, href: "tietovisa.html" }
 ];
 
 // Arvonimet kokonaispisteiden prosenttiosuuden mukaan.

@@ -22,11 +22,11 @@
         </button>
         <ul id="nav-menu">
             <li><a href="index.html">Etusivu</a></li>
-            <li><a href="mikamaa.html">Mikä maa?</a></li>
-            <li><a href="tunnistakaupunki.html">Tunnista kaupunki</a></li>
+            <li><a href="mikamaa.html">Karttataituri</a></li>
+            <li><a href="tunnistakaupunki.html">Kaupunkigalleria</a></li>
             <li><a href="lippupeli.html">Lippupeli</a></li>
-            <li><a href="yhdistapaakaupunki.html">Yhdistä pääkaupunki</a></li>
-            <li><a href="tietovisa.html">Tietovisa</a></li>
+            <li><a href="yhdistapaakaupunki.html">Pääkaupunkivisa</a></li>
+            <li><a href="tietovisa.html">Arvaa suurempi</a></li>
             <li><a href="kooste.html">Koostesivu</a></li>
             <li><a href="info.html" class="active" aria-current="page">Infosivu</a></li>
         </ul>
@@ -43,7 +43,7 @@
 
             <h3>Wikipedia ja Wikimedia Commons (tason 3 kaupunkikuvat)</h3>
             <p>
-                Tason "Tunnista kaupunki" kuvat haetaan
+                Tason "Kaupunkigalleria" kuvat haetaan
                 <a href="https://www.mediawiki.org/wiki/API:Main_page" target="_blank" rel="noopener">Wikipedian API:sta</a>
                 kunkin maamerkin Wikipedia-artikkelin pääkuvaksi. Kuvat tulevat
                 <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commonsista</a>,
@@ -81,23 +81,23 @@
 
             <h3>Flagcdn.com (liput)</h3>
             <p>
-                Footerin lippuviirin liput ja maalista sekä Lippupelin, Yhdistä pääkaupunki -pelin ja Tietovisan liput haetaan
+                Footerin lippuviirin liput ja maalista sekä Lippupelin, Pääkaupunkivisan ja Arvaa suurempi -pelin liput haetaan
                 <a href="https://flagcdn.com/" target="_blank" rel="noopener">Flag CDN</a> -palvelusta (flagcdn.com).
                 Palvelun on tehnyt <a href="https://flagpedia.net" target="_blank" rel="noopener">Flagpedia.net</a>,
                 joka tarjoaa sen ilmaiseksi ja toivoo linkkiä takaisin sivustolleen.
                 Palvelu ei vaadi API-avainta. Tarkista palvelun käyttöehdot ennen julkaisua.
             </p>
 
-            <h3>Wikimedia Commons (tason "Mikä maa?" maailmankartta)</h3>
+            <h3>Wikimedia Commons (tason "Karttataituri" maailmankartta)</h3>
             <p>
-                Tason "Mikä maa?" kartta on Wikimedia Commonsin tiedosto
+                Tason "Karttataituri" kartta on Wikimedia Commonsin tiedosto
                 <a href="https://commons.wikimedia.org/wiki/File:BlankMap-World.svg" target="_blank" rel="noopener">BlankMap-World.svg</a>.
                 Tiedosto on public domain, eli vapaasti käytettävissä. Tekijät löytyvät tiedoston Commons-sivulta.
             </p>
 
-            <h3>World Bank (Tietovisa: väkiluvut ja pinta-alat)</h3>
+            <h3>World Bank (Arvaa suurempi: väkiluvut ja pinta-alat)</h3>
             <p>
-                Tietovisan väkiluvut ja pinta-alat haetaan
+                Arvaa suurempi -pelin väkiluvut ja pinta-alat haetaan
                 <a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bankin avoimesta datasta</a>
                 (indikaattorit SP.POP.TOTL = väkiluku ja AG.SRF.TOTL.K2 = pinta-ala neliökilometreinä).
                 Luvut ovat uusimmat saatavilla olevat arvot. Jos haku epäonnistuu, peli käyttää 4.12.2026 tallennettua varakopiota. Tarkista aineiston käyttöehdot ja lisenssi
@@ -106,15 +106,14 @@
 
             <h3>Etusivun ja headerin kuvat</h3>
             <p>
-                Alla olevien kuvien tekijät ja lisenssit on vielä täydennettävä. Ne on tarkistettava
+                Niiden kuvien tekijät ja lisenssit, joilta ne puuttuvat alta, on vielä täydennettävä. Ne on tarkistettava
                 kuvien lähdesivuilta ennen sivuston julkaisua.
             </p>
             <ul>
+                <li><code>Maantieto2-pallo.webp</code>, <code>Maantieto2-pokaali.webp</code>, <code>puolipallo.webp</code>: etusivun maapallohahmo, pokaali ja maapallon puolikas. Tehty tekoälyllä (Google Gemini).</li>
+                <li><code>*_hahmo.webp</code>: etusivun pelikorttien hahmokuvat. Taiteilija: Maria Vilen.</li>
+                <li><code>kultapokaali.webp</code>, <code>hopeapokaali.webp</code>, <code>pronssipokaali.webp</code>, <code>aloittelija.webp</code>, <code>harjoittelija.webp</code>, <code>mestari.webp</code>: pokaali- ja arvonimikuvat. Taiteilija: Maria Vilen.</li>
                 <li><code>openclipart-vectors-world-160811.svg</code>: karttakuva headerin taustalla kaikilla sivuilla.</li>
-                <li><code>Man_suicase.png</code>: etusivun esittelyosion ajatteleva hahmo.</li>
-                <li><code>clker-free-vector-images-map-29903.svg</code>: Mikä maa? -kortin tausta etusivulla.</li>
-                <li><code>godsfavoritearts-ai-generated-8861653-2.webp</code>: Tunnista kaupunki -kortin tausta etusivulla. Pienennetty versio alkuperäisestä kuvasta <code>godsfavoritearts-ai-generated-8861653.svg</code>. Tiedostonimen mukaan kuva on tekoälyllä tuotettu.</li>
-                <li><code>gdj-international2.webp</code>: Lippupeli-kortin tausta etusivulla. Pienennetty versio alkuperäisestä kuvasta <code>gdj-international-1751293.svg</code>.</li>
             </ul>
 
             <h3>Muut lähteet</h3>

@@ -1,6 +1,6 @@
 # Suunnitelmat ja tehdyt ratkaisut
 
-Päivitetty 2026-11-09. Yhteenveto etusivun ja tason 3 (Tunnista kaupunki) suunnitteluratkaisuista sekä avoimista asioista.
+Päivitetty 2026-12-04. Yhteenveto etusivun, viiden pelin ja muiden sivujen suunnitteluratkaisuista sekä avoimista asioista.
 
 ## 1. Etusivu (index.html, css/style.css)
 
@@ -109,6 +109,4 @@ Päivitetty 2026-11-09. Yhteenveto etusivun ja tason 3 (Tunnista kaupunki) suunn
 - **Etusivun kuvien koko:** Korttikuvat pienennettiin: `gdj-international-1751293.svg` 5,2 MB -> `gdj-international2.webp` 80 kt ja `godsfavoritearts-ai-generated-8861653.svg` 696 kt -> `godsfavoritearts-ai-generated-8861653-2.webp` 34 kt. Alkuperäiset tiedostot ovat vain git-historiassa.
 - **Tekijät:** `info.html`:n "Tekijät"-osio ja README:n `[Tekijän nimi]` -paikkatekstit täydennettävä.
 - **World Bank -aineiston lisenssi:** tarkistettava ennen julkaisua (Tietovisa käyttää sen väkilukuja ja pinta-aloja).
-- **`localStorage`-avaimet:** sovittava yhdessä kooste.js:n kanssa.
 - **Tason 3 yksinkertaistus (harkinnassa):** `prepareRounds()`:n korvauslogiikan ja `preloadImage()`:n poisto vähentäisi noin 80 riviä. Kompromissi: yksittäinen epäonnistunut kuva keskeyttäisi pelin aloituksen, kun nyt tilalle haetaan toinen kaupunki. Päätös on kesken.
-- **Puuttuvat sivut:** `mikamaa.html` ja `yhdistapaakaupunki.html` ovat vielä tyhjiä. Sivujen nimet seuraavat navigaatiota. README:n tason 4 -sivulle (Suurempi vai pienempi?) ei ole vielä nimeä eikä navigaatiolinkkiä.

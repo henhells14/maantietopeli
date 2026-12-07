@@ -88,7 +88,7 @@ Päivitetty 2026-12-04. Yhteenveto etusivun, viiden pelin ja muiden sivujen suun
 **Datalähde:** World Bank API (väkiluku `SP.POP.TOTL`, pinta-ala `AG.SRF.TOTL.K2`). Ilmainen, ei avainta, CORS sallittu. REST Countries ei käy (v3.1 poistettu, v5 vaatii avaimen).
 - Haetaan `country/all` (per_page=400) ja suodatetaan oma maalista. **Yksittäisten maakoodien haku oli hidas (7–14 s), `country/all` vastaa noin 0,1 s:ssa.** Peliin pääsee 63 maata, joille on molemmat arvot.
 - Kysymysten rakennus tarkistettu simulaatiolla (500 peliä): aina 10 kysymystä, ei tuplamaita, maiden arvojen suhde vähintään 1,5.
-- Aineiston tarkka lisenssi on vielä varmistamatta. `info.html`:ssä on muistutus tarkistaa se World Bankin dataluettelosta ennen julkaisua.
+- Lisenssi: CC BY 4.0 (indikaattorien metatiedot ja World Bankin dataluettelo, tarkistettu 2026-12-07). Maininta on `info.html`:ssä.
 
 **Toteutuksen huomioita**
 - World Bankin vastauksesta puuttuu välillä CORS-otsake (todettu curlilla 4.12.2026), jolloin selain estää haun. Peli käyttää silloin varakopiota `assets/maatiedot-varakopio.json`.
@@ -110,10 +110,8 @@ Päivitetty 2026-12-04. Yhteenveto etusivun, viiden pelin ja muiden sivujen suun
 
 ## Avoimet asiat
 
-- **Lisenssit:** flagcdn.comin lisenssi on tarkistettava ennen julkaisua. Headerin karttakuva: Pixabay Content License (OpenClipart-Vectors), kirjattu `info.html`:ään 2026-12-07 käyttäjän selvityksen perusteella.
+- **Lisenssit:** Flag CDN:n liput ovat public domainia (flagpedia.net/terms) ja World Bankin data CC BY 4.0 (tarkistettu 2026-12-07). Headerin karttakuva: Pixabay Content License (OpenClipart-Vectors), kirjattu `info.html`:ään 2026-12-07 käyttäjän selvityksen perusteella.
 - **Etusivun kuvien lähteet ja lisenssit:** `Man_suicase.png`, `clker-free-vector-images-map-29903.svg`, `godsfavoritearts-ai-generated-8861653-2.webp` (pienennetty versio kuvasta `godsfavoritearts-ai-generated-8861653.svg`, tiedostonimen mukaan tekoälyllä tuotettu), `gdj-international2.webp` (pienennetty versio kuvasta `gdj-international-1751293.svg`). Tekijä ja lisenssi tuntematta. Merkitty `info.html`:ään, täydennettävä ennen julkaisua.
-- **Flag CDN:** tekijä Flagpedia.net toivoo takaisinlinkkiä (lisätty `info.html`:ään). Käyttöehdot tarkistettava ennen julkaisua.
 - **Etusivun kuvien koko:** Korttikuvat pienennettiin: `gdj-international-1751293.svg` 5,2 MB -> `gdj-international2.webp` 80 kt ja `godsfavoritearts-ai-generated-8861653.svg` 696 kt -> `godsfavoritearts-ai-generated-8861653-2.webp` 34 kt. Alkuperäiset tiedostot ovat vain git-historiassa.
 - **Tekijät:** `info.html`:n "Tekijät"-osio ja README:n `[Tekijän nimi]` -paikkatekstit täydennettävä.
-- **World Bank -aineiston lisenssi:** tarkistettava ennen julkaisua (Tietovisa käyttää sen väkilukuja ja pinta-aloja).
 - **Tason 3 yksinkertaistus (harkinnassa):** `prepareRounds()`:n korvauslogiikan ja `preloadImage()`:n poisto vähentäisi noin 80 riviä. Kompromissi: yksittäinen epäonnistunut kuva keskeyttäisi pelin aloituksen, kun nyt tilalle haetaan toinen kaupunki. Päätös on kesken.

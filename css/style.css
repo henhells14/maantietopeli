@@ -202,6 +202,8 @@ img {
     color: var(--blue-dark);
 }
 
+.kurssikuva { border-radius: 16px; }
+
 /* ---------- Footer ---------- */
 .site-footer {
     margin-top: 1rem;

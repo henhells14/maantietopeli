@@ -110,8 +110,8 @@ Päivitetty 2026-12-04. Yhteenveto etusivun, viiden pelin ja muiden sivujen suun
 
 ## Avoimet asiat
 
-- **Lisenssit:** flagcdn.comin ja karttakuvan (`assets/openclipart-vectors-world-160811.svg`) lisenssi ja tekijä on tarkistettava ennen julkaisua.
-- **Etusivun kuvien lähteet ja lisenssit:** `Man_suicase.png`, `clker-free-vector-images-map-29903.svg`, `godsfavoritearts-ai-generated-8861653-2.webp` (pienennetty versio kuvasta `godsfavoritearts-ai-generated-8861653.svg`, tiedostonimen mukaan tekoälyllä tuotettu), `gdj-international2.webp` (pienennetty versio kuvasta `gdj-international-1751293.svg`) ja headerin `openclipart-vectors-world-160811.svg`. Tekijä ja lisenssi tuntematta. Merkitty `info.html`:ään, täydennettävä ennen julkaisua.
+- **Lisenssit:** flagcdn.comin lisenssi on tarkistettava ennen julkaisua. Headerin karttakuva: Pixabay Content License (OpenClipart-Vectors), kirjattu `info.html`:ään 2026-12-07 käyttäjän selvityksen perusteella.
+- **Etusivun kuvien lähteet ja lisenssit:** `Man_suicase.png`, `clker-free-vector-images-map-29903.svg`, `godsfavoritearts-ai-generated-8861653-2.webp` (pienennetty versio kuvasta `godsfavoritearts-ai-generated-8861653.svg`, tiedostonimen mukaan tekoälyllä tuotettu), `gdj-international2.webp` (pienennetty versio kuvasta `gdj-international-1751293.svg`). Tekijä ja lisenssi tuntematta. Merkitty `info.html`:ään, täydennettävä ennen julkaisua.
 - **Flag CDN:** tekijä Flagpedia.net toivoo takaisinlinkkiä (lisätty `info.html`:ään). Käyttöehdot tarkistettava ennen julkaisua.
 - **Etusivun kuvien koko:** Korttikuvat pienennettiin: `gdj-international-1751293.svg` 5,2 MB -> `gdj-international2.webp` 80 kt ja `godsfavoritearts-ai-generated-8861653.svg` 696 kt -> `godsfavoritearts-ai-generated-8861653-2.webp` 34 kt. Alkuperäiset tiedostot ovat vain git-historiassa.
 - **Tekijät:** `info.html`:n "Tekijät"-osio ja README:n `[Tekijän nimi]` -paikkatekstit täydennettävä.

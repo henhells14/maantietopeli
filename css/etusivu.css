@@ -222,17 +222,8 @@
     }
 }
 
-/* Mockupin mukaan etusivulla header ja valikko ovat matalat, jotta kortit näkyvät */
+/* Tiiviimpi yläosa, jotta pelikortit mahtuvat paremmin näytölle */
 @media (min-width: 900px) {
-    .site-header {
-        min-height: 110px;
-    }
-
-    .main-nav a {
-        min-height: 48px;
-        font-size: 1.05rem;
-    }
-
     .hero {
         padding: 1.5rem 1rem;
     }

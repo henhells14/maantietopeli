@@ -147,8 +147,7 @@ Plaintext
 │   ├── tietovisa.js         (Arvaa suurempi -pelin logiikka)
 │   └── yhdistapaakaupunki.js (Pääkaupunkivisan logiikka)
 ├── assets/                  (Kuvat ja SVG-kartat, lähteet info.html:ssä)
-└── docs/
-    └── suunnitelmat.md      (Suunnitteluratkaisut ja avoimet asiat)
+
 ```
 
 ## 🚀 Asennus ja käyttö
@@ -194,4 +193,4 @@ Koska projekti käyttää pelkkää Vanilla JavaScriptiä, sen ajaminen ei vaadi
     
       
     
-- Jokaisen kuvan ja datan alkuperä, tekijä ja lisenssi dokumentoidaan `info.html`-sivulle. Osan lisensseistä tarkistus on vielä kesken, ja ne on merkitty sivulle ja tiedostoon `docs/suunnitelmat.md`.
+- Jokaisen kuvan ja datan alkuperä, tekijä ja lisenssi dokumentoidaan `info.html`-sivulle. 
